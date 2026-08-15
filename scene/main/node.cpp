@@ -2404,7 +2404,7 @@ NodePath Node::get_path_to(RequiredParam<const Node> p_node, bool p_use_unique_p
 
 		bool is_detected = false;
 		while (n != common_parent) {
-			if (n->is_unique_name_in_owner() && n->get_owner() == get_owner()) {
+			if (n->is_unique_name_in_owner() && (n->get_owner() == get_owner() || n->get_owner() == this)) {
 				path.push_back(UNIQUE_NODE_PREFIX + String(n->get_name()));
 				is_detected = true;
 				break;
